@@ -1,5 +1,5 @@
-// Cream pearl-trimmed curtains. Closed = two panels meeting in the middle.
-// Open = pulled back to the sides with tassels, revealing the garden.
+// Dusty-rose satin curtains. Closed = two panels meeting in the middle.
+// Open = pulled into long, narrow drapes at the sides with gold tie-backs.
 
 // points on a quadratic bezier (used to place pearls along the swags)
 function pearlsAlong(p0, c, p1, n, r, keyPrefix) {
@@ -19,19 +19,19 @@ function Valance() {
     <svg className="valance" viewBox="0 0 400 112" preserveAspectRatio="none" aria-hidden="true">
       <defs>
         <linearGradient id="dband" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#f6e6d6" />
-          <stop offset="100%" stopColor="#e4c9b2" />
+          <stop offset="0%" stopColor="#e9c2c0" />
+          <stop offset="100%" stopColor="#c58b93" />
         </linearGradient>
         <linearGradient id="dswag" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#f3dfcc" />
-          <stop offset="100%" stopColor="#e9d0ba" />
+          <stop offset="0%" stopColor="#e6bcbb" />
+          <stop offset="100%" stopColor="#cf9aa0" />
         </linearGradient>
         <radialGradient id="dpearl" cx="35%" cy="30%" r="70%">
           <stop offset="0%" stopColor="#fffaf0" />
           <stop offset="100%" stopColor="#d9c4a4" />
         </radialGradient>
         <filter id="dshadow" x="-5%" y="-5%" width="110%" height="140%">
-          <feDropShadow dx="0" dy="3" stdDeviation="3" floodColor="#8a6a50" floodOpacity=".3" />
+          <feDropShadow dx="0" dy="3" stdDeviation="3" floodColor="#6a3a44" floodOpacity=".35" />
         </filter>
       </defs>
       <g filter="url(#dshadow)">
@@ -42,8 +42,8 @@ function Valance() {
               key={`${x}-${i}`}
               d={`M${x},22 Q${x + 66.5},${22 + 82 * k} ${x + 133},22`}
               fill="none"
-              stroke="#b98f72"
-              strokeOpacity=".28"
+              stroke="#8a4f5a"
+              strokeOpacity=".3"
               strokeWidth="1"
             />
           ))
@@ -73,18 +73,18 @@ function Tassel() {
           <stop offset="100%" stopColor="#d9c4a4" />
         </radialGradient>
         <linearGradient id="tskirt" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0%" stopColor="#dcc0a4" />
-          <stop offset="50%" stopColor="#f3e2cf" />
-          <stop offset="100%" stopColor="#dcc0a4" />
+          <stop offset="0%" stopColor="#a8803f" />
+          <stop offset="50%" stopColor="#ecd49a" />
+          <stop offset="100%" stopColor="#a8803f" />
         </linearGradient>
       </defs>
-      <path d="M20,0 L20,22" stroke="#cdb594" strokeWidth="2" />
-      <circle cx="20" cy="26" r="6" fill="url(#tpearl)" stroke="#cdb594" strokeWidth=".5" />
-      <path d="M14,32 L26,32 L32,84 Q20,90 8,84 Z" fill="url(#tskirt)" stroke="#cdb594" strokeWidth=".5" />
+      <path d="M20,0 L20,22" stroke="#b8924f" strokeWidth="2" />
+      <circle cx="20" cy="26" r="6" fill="url(#tpearl)" stroke="#b8924f" strokeWidth=".5" />
+      <path d="M14,32 L26,32 L32,84 Q20,90 8,84 Z" fill="url(#tskirt)" stroke="#9a7740" strokeWidth=".5" />
       {[12, 16, 20, 24, 28].map((x) => (
-        <path key={x} d={`M${x},36 L${x + (x - 20) * 0.6},84`} stroke="#c3a283" strokeOpacity=".5" strokeWidth=".6" />
+        <path key={x} d={`M${x},36 L${x + (x - 20) * 0.6},84`} stroke="#8a6a35" strokeOpacity=".5" strokeWidth=".6" />
       ))}
-      <path d="M12,46 L28,46" stroke="#cdb594" strokeWidth="1.2" />
+      <path d="M12,46 L28,46" stroke="#9a7740" strokeWidth="1.2" />
     </svg>
   );
 }
@@ -100,6 +100,8 @@ export default function Drapes({ open }) {
       </div>
       <div className="drapes__seam" />
       <Valance />
+      <div className="tieback tieback--l" />
+      <div className="tieback tieback--r" />
       <div className="tassel tassel--l">
         <Tassel />
       </div>
