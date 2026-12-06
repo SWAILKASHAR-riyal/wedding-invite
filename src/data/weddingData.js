@@ -61,7 +61,12 @@ export const wedding = {
   // ---------- RSVP (opens WhatsApp with a ready-made message) ----------
   rsvp: {
     text: "Kindly let us know if you will be joining us.",
-    whatsappNumber: "03179986668", // country code + number, no + or spaces
+    // Country code + number, no "+", no spaces, no leading 0.
+    // Pakistan example: 0317 9986668  ->  923179986668
+    // TODO: put the real BRIDE number below (92XXXXXXXXXX is a placeholder) and
+    // check that the groom number is correct, before sharing the link.
+    brideNumber: "923145317818",
+    groomNumber: "923179986668",
   },
 
   footerLine: "With love, the families of Mohammad Shahzad Khan and Qadeer Ahmed",
@@ -76,8 +81,7 @@ export const wedding = {
     "/images/gallery/1.jpeg",
     "/images/gallery/2.jpeg",
     "/images/gallery/3.jpeg",
-    "/images/gallery/4.jpeg",
-    "/images/gallery/5.jpeg"
+    "/images/gallery/4.jpeg"
     ], // e.g. ["/images/gallery/1.jpg", "/images/gallery/2.jpg"]
   },
   music: "/audio/music.mp3", // put an mp3 at public/audio/music.mp3, or set to null
